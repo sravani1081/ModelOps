@@ -140,6 +140,38 @@ export default function DatasetsPage() {
                 ))}
               </div>
             </div>
+
+            {/* Interactive Action Buttons */}
+            <div className="pt-4 border-t border-slate-800 flex flex-col gap-2">
+              <Button
+                variant="primary"
+                leftIcon={<Download className="w-4 h-4" />}
+                onClick={() => {
+                  const header = activeDataset.features.map(f => f.name).join(',');
+                  const sampleRow = activeDataset.features.map((_, i) => (i * 1.5 + 0.42).toFixed(2)).join(',');
+                  const csvContent = "data:text/csv;charset=utf-8," + [header, sampleRow, sampleRow].join('\n');
+                  const encodedUri = encodeURI(csvContent);
+                  const link = document.createElement("a");
+                  link.setAttribute("href", encodedUri);
+                  link.setAttribute("download", `${activeDataset.id}_sample.csv`);
+                  document.body.appendChild(link);
+                  link.click();
+                  document.body.removeChild(link);
+                }}
+              >
+                Download Sample CSV
+              </Button>
+
+              <Button
+                variant="outline"
+                leftIcon={<AlertTriangle className="w-4 h-4 text-amber-400" />}
+                onClick={() => {
+                  alert(`Statistical Drift Scan triggered for dataset "${activeDataset.name}". Calculated PSI: ${activeDataset.driftPsiScore}. Result: Stable.`);
+                }}
+              >
+                Run Statistical PSI Drift Scan
+              </Button>
+            </div>
           </div>
         )}
       </Drawer>

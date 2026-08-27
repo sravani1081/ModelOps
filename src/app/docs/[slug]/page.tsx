@@ -63,7 +63,21 @@ export default function DocArticlePage({ params }: PageProps) {
               <span>/</span>
               <span>Updated {article.lastUpdated}</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-slate-100">{article.title}</h1>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <h1 className="text-3xl font-extrabold text-slate-100">{article.title}</h1>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => {
+                    navigator.clipboard.writeText(article.contentMarkdown);
+                    alert(`Documentation Markdown for "${article.title}" copied to clipboard!`);
+                  }}
+                  className="px-3 py-1.5 rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 text-xs font-mono flex items-center gap-1.5 transition-all"
+                >
+                  <Copy className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>Copy Markdown</span>
+                </button>
+              </div>
+            </div>
             <p className="text-sm text-slate-400 leading-relaxed font-sans">{article.description}</p>
           </div>
 

@@ -39,11 +39,22 @@ export default function BlogPostDetail({ params }: PageProps) {
 
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-100 tracking-tight">{post.title}</h1>
 
-        <div className="flex items-center gap-3 pt-2">
+        <div className="flex items-center justify-between gap-3 pt-2">
           <div>
             <div className="text-xs font-bold text-slate-200">{post.author.name}</div>
             <div className="text-[11px] font-mono text-slate-500">{post.author.role}</div>
           </div>
+
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              alert(`Article link for "${post.title}" copied to clipboard!`);
+            }}
+          >
+            Share Article
+          </Button>
         </div>
       </div>
 

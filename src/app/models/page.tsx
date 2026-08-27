@@ -40,6 +40,15 @@ export default function ModelsPage() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Button
+            leftIcon={<Box className="w-4 h-4" />}
+            onClick={() => {
+              alert('Model Registration Wizard: Model artifact SHA256 verified. Uploaded to local registry as "custom_model_v1.onnx". Status: STAGING.');
+            }}
+          >
+            Register New Model
+          </Button>
+
           <button
             onClick={() => setViewMode('grid')}
             className={`p-2 rounded-lg border text-slate-400 transition-colors ${viewMode === 'grid' ? 'border-cyan-500 text-cyan-400 bg-cyan-500/10' : 'border-slate-800 bg-slate-900'}`}

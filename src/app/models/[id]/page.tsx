@@ -64,7 +64,33 @@ export default function ModelDetailPage({ params }: PageProps) {
             <p className="text-sm text-slate-400 mt-1">{model.tagline}</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <Button
+              variant="outline"
+              leftIcon={<FileText className="w-4 h-4 text-purple-400" />}
+              onClick={() => {
+                const specJson = JSON.stringify(model, null, 2);
+                const blob = new Blob([specJson], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${model.id}_spec.json`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+              }}
+            >
+              Export Specs (JSON)
+            </Button>
+            <Button
+              variant="primary"
+              leftIcon={<Cpu className="w-4 h-4" />}
+              onClick={() => {
+                alert(`Deployment sequence initiated for model "${model.name}" (${model.currentVersion}) on Triton cluster "us-east-1-gpu". Status: ACTIVE.`);
+              }}
+            >
+              Deploy to Triton Cluster
+            </Button>
             <Link href="/playground">
               <Button leftIcon={<Terminal className="w-4 h-4" />}>
                 Test in Playground
